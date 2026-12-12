@@ -989,7 +989,7 @@ def run():
     reject("positive telescoping", iteration, F(1, 8), True)
     reject("mean centering", iteration, F(1, 8), False, True)
     switches()
-    check(len(negatives) >= 15, "negative count")
+    check(len(negatives) == 30, "negative count")
     print("semantic negatives rejected:", len(negatives))
     print("PASS")
 

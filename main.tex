@@ -115,12 +115,14 @@ Kahn's proof~\cite{kahn} samples matchings from hard-core laws. Write
 indicators. A hard-core law with activities \(\lambda_e\ge0\) gives
 a matching \(M\) probability proportional to
 \(\prod_{e\in M}\lambda_e\). For prescribed marginals
-\(x\in(1-\eta)\mathcal M\), Kahn and Kayll~\cite{kk} established
-existence, uniqueness, and a qualitative graph-order-independent upper
-bound on the activities using a two-copy switching method, proved the
-sharp asymptotic bipartite scale \(1/(4\eta^2)\), and informally
-suggested order \(\eta^{-2}\) in general. What size of activities is
-actually required on nonbipartite graphs?
+\(x\in(1-\eta)\mathcal M\), existence and uniqueness of the hard-core
+activities go back to Lee and to Rabinovich, Sinclair, and Wigderson
+(see Kahn and Kayll~\cite[Section~3.1]{kk}); Kahn and Kayll~\cite{kk}
+established a qualitative graph-order-independent upper bound using
+two-copy component switching and separated scales, proved the sharp
+asymptotic bipartite scale \(1/(4\eta^2)\), and informally suggested
+order \(\eta^{-2}\) in general. What size of activities is actually
+required on nonbipartite graphs?
 
 \begin{theorem}[Hard-core activity barrier and explicit order-independent upper bound]
 \label{thm:activity}
@@ -155,12 +157,12 @@ factor in the exponent.
 When multiplicity is small one can ask for a sharper error measured
 from \(D\). For simple graphs, Häggkvist and Janssen~\cite{hj}
 obtained an additive \(O(D^{2/3}\sqrt{\log D})\), and Molloy and
-Reed~\cite{mr} obtained \(O(D^{1/2}(\log D)^4)\). More generally,
-Theorem~2 of Molloy and Reed~\cite{mr} accommodates maximum
-multiplicity \(\mu\) with an additive surplus of
-\(O(\sqrt{D\mu}\,(\log(D/\mu))^4)\), giving exponent \((1+\gamma)/2\)
-for \(\mu\le D^\gamma\) (and no uniform power saving once
-\(\mu=\Theta(D)\)). Wu and Peng~\cite{wp} obtained a
+Reed~\cite{mr} obtained \(O(D^{1/2}(\log D)^4)\). More generally, when \(D/\mu\) is sufficiently large, Theorem~2 of
+Molloy and Reed~\cite{mr} accommodates maximum multiplicity \(\mu\)
+with an additive surplus of \(O(\sqrt{D\mu}\,(\log(D/\mu))^4)\)
+(giving exponent \((1+\gamma)/2\) for \(\mu\le D^\gamma\) and fixed
+\(\gamma<1\), whereas at \(\mu=\Theta(D)\) this gives no uniform power
+saving). Wu and Peng~\cite{wp} obtained a
 one-third power up to logarithms for \(\mu\le\log D\). We extend
 the exchange argument to multiplicities growing as a power of \(D\),
 improving the Molloy--Reed exponent \((1+\gamma)/2\) to
@@ -535,7 +537,12 @@ the bipartite matrix with these jobs as rows, the selected heavy colors as indiv
 and \emph{two common columns} for light and repair. All row sums are one and each heavy column
 sum is at most one.
 
-We round independently for different vertex pairs.
+We round independently for different vertex pairs. The path-and-cycle
+dependent rounding lemma below, together with a stronger two-sided
+incident cylinder bound, is due to Gandhi, Khuller, Parthasarathy, and
+Srinivasan~\cite{gkps}; we include the short proof for completeness.
+The placement of two common columns for light and repair jobs is the
+specific encoding used here.
 
 \begin{lemma}[Bipartite rounding]\label{lem:round}
 A finite matrix with entries in \([0,1]\) admits a random zero-one
@@ -869,7 +876,8 @@ sum. If its density is at least \((1-\eta)K\) for \(0\le\eta<1\), \(K=\chi'_f\),
 When \(K\ge(1+\varepsilon)D\) the size bound is
 \(1+1/((1-\eta)(1+\varepsilon)-1)\) provided the denominator is positive. Likewise density at
 least \(D+D^{1-\beta}/2\) gives size at most \(1+2D^\beta\). The positivity qualification
-matters. A color subgraph with near equality implies the host has near equality. It does not give
+matters. A color subgraph with near equality at the same host threshold
+\((1-\eta)K(G)\) implies the host has near equality. It does not give
 equality of the families.
 
 For disjoint sets \(C,J\), write \(x(C,J)\) for the weight between them. Let \(A,B\) be odd,
@@ -976,11 +984,14 @@ polynomial in \(n\).
 \end{proof}
 
 \subsection{An explicit upper bound independent of graph order}
-Kahn and Kayll~\cite{kk} proved existence, uniqueness, and a
-qualitative order-independent cap on hard-core activities via two-copy
-component switching. We combine the same two-copy switching principle
-with a geometric scale-separation argument to obtain the explicit
-bound~\eqref{eq:activities}.
+Interior existence and uniqueness of the realizing hard-core activities
+are due to Lee and to Rabinovich, Sinclair, and Wigderson (recorded
+in~\cite[Section~3.1]{kk}), and Kahn and Kayll~\cite{kk} proved a
+qualitative order-independent cap using two-copy component switching
+and separated geometric intervals. Working with the normalized
+two-point distance \(d(a,b)=p_{ab}/(p_a p_b)\) and a single-root
+geometric scale count, we obtain the explicit bound~\eqref{eq:activities}
+with log-activity exponent \(O(\eta^{-1}\log(1/\eta))\).
 
 \begin{proof}[Proof of the upper bound in Theorem~\ref{thm:activity}]
 For \(0<\eta\le1/2\) and \(x\in(1-\eta)\mathcal{M}\), delete zero-weight edges and write
@@ -1276,7 +1287,10 @@ Dividing yields
 suffices to count the dimension of a fixed subspace containing all ranges.
 \end{proof}
 
-In particular for \(S=\sum Z_i v_i v_i^T\) with independent indicators, \(\|v_i\|^2\le h\), one has
+In particular, under the same dimension hypothesis \(\log(2n)\le a\)
+(or on any fixed subspace of dimension \(n\) containing the ranges of
+the summands), for \(S=\sum Z_i v_i v_i^T\) with independent
+indicators and \(\|v_i\|^2\le h\), one has
 \begin{equation}\label{eq:6}
 [S]_a\le C(\|\mathbb{E} S\|+a h).
 \end{equation}
@@ -1877,7 +1891,7 @@ trials may be dropped). For every required local block we have
 Use only the first two bounds at \(J\), and define \(z_J=\mathcal{T} d_J/q\) if needed for estimates.
 \end{proposition}
 \begin{proof}
-The first two bounds for \(d_0\) follows from \eqref{eq:20}, \eqref{eq:23}, \eqref{eq:24} applied
+The first two bounds for \(d_0\) follow from \eqref{eq:20}, \eqref{eq:23}, \eqref{eq:24} applied
 to the localized whole vectors. Those resampling estimates for \(d_0\) hold also for the local
 version because whole labels and whole outputs were included. For deterministic \(b\), its tested
 gradient satisfies
@@ -2106,8 +2120,10 @@ Here are bounds on the messages used in \eqref{eq:39}. Scalars are bounded by 2 
 coefficient sums by \(2\ell\) for \emph{completed inserted subtrees} entered at a center point,
 by the traversal rule. At terminal or center positions these bounds increase by at most a fixed
 factor \(O(1/q+1/c)\), since there the leading flag is not averaged. For any such message vector
-\(U\), write \(d_{ia}\) for the absolute change of its scalar or the sum of absolute changes of
-its linear coefficients at \(a\). On count success,
+\(U\), write \(d_{ia}\) for the absolute change of its scalar or the
+sum of absolute changes of its linear coefficients at \(a\), computed
+on the expanded labeled summands before collecting equal terminal
+coordinates. On count success,
 \begin{equation}\label{eq:40}
 \max_i\sum_a d_{ia}\le X^{40},\qquad
                        \max_a\sum_i\mathbb{E}_i' d_{ia}\le X^{40}.
@@ -2411,8 +2427,12 @@ For \(h=1\) use \(X^{400}T^{-1}p\le X^{400}T^{-4/3}\). For \(h\ge2\) maximize \(
 bound \(e(p)\) follow immediately from \eqref{eq:50}, \eqref{eq:51} and \(p_*\ge
 T^{-2/3}X^{B_0}\). In both ranges \(X^{20}m_i\lambda_i\le X^{-100}\).
 
-Center loads start below \(1/32\) by \eqref{eq:12}, \eqref{eq:43}. Applying \eqref{eq:47} to a
-specified center, with \(W^+\le\lambda_i\) directly, gives
+Center loads start below \(1/32\) by \eqref{eq:12}, \eqref{eq:43}.
+Include for each center one additional test on the union of its
+positions across all real labels (each label contains a center at most
+once, so the same mean and variance estimate applies with
+\(W^+\le\lambda_i\) directly). Applying \eqref{eq:47} to this combined
+center-load test gives
 \[
 V_i\le (3/2)(1+X^{-5})^i
        (p_i/32+X^{15}\sum_{j<i} u^{i-1-j}m_j\lambda_j)<\beta_i.
@@ -2752,10 +2772,16 @@ M.~Molloy and B.~Reed,
 \emph{Near-optimal list colorings},
 Random Structures Algorithms \textbf{17} (2000), 376--402.
 
+\bibitem{gkps}
+R.~Gandhi, S.~Khuller, S.~Parthasarathy, and A.~Srinivasan,
+\href{https://doi.org/10.1145/1147954.1147956}{\emph{Dependent rounding and its applications to approximation algorithms}},
+J. ACM \textbf{53} (2006), no.~3, 324--360.
+
 \bibitem{is}
 F.~Iliopoulos and A.~Sinclair,
-\emph{Efficiently list-edge coloring multigraphs asymptotically optimally},
-\href{https://arxiv.org/abs/1812.10309}{arXiv:1812.10309} (2018; revised 2022).
+\href{https://doi.org/10.1002/rsa.21074}{\emph{Efficiently list-edge coloring multigraphs asymptotically optimally}},
+Random Structures Algorithms \textbf{61} (2022), no.~4, 724--753.
+Preprint \href{https://arxiv.org/abs/1812.10309}{arXiv:1812.10309} (2018; revised 2021).
 
 \bibitem{cjz}
 G.~Chen, G.~Jing, and W.~Zang,
