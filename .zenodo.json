@@ -1,0 +1,41 @@
+{
+  "title": "Power-saving list edge coloring above the fractional chromatic index",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Peng, Qian",
+      "type": "ContactPerson",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    }
+  ],
+  "version": "1.0.0",
+  "publication_date": "2026-12-12",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": "MIT",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": [
+    "list edge coloring",
+    "fractional chromatic index",
+    "Goldberg–Seymour conjecture",
+    "multigraphs",
+    "matching polytope",
+    "hard-core activities",
+    "hypergraph matchings",
+    "codegrees"
+  ],
+  "description": "<p>Let D be the maximum degree of a finite loopless multigraph, μ its maximum edge multiplicity, F the ceiling of its fractional chromatic index, and X = log D. For sufficiently large D, the list chromatic index is at most F + ⌈200 D<sup>4/5</sup> X<sup>100</sup>⌉, uniformly in μ and the number of vertices. This gives an additive error O(D<sup>1−δ</sup>) for every fixed δ &lt; 1/5. The proof mixes matchings on vertex pairs of high multiplicity in each color, bounds the total loss from negative covariances at a vertex, and uses unequal slot survival probabilities for the remaining edges.</p><p>For prescribed marginals x in (1−η) times the matching polytope, with 0 &lt; η ≤ 1/2, the unique hard-core activities satisfy λ<sub>e</sub> ≤ 16 η<sup>−3</sup>(1000 η<sup>−5</sup>)<sup>⌈2/η⌉</sup> x<sub>e</sub>. Simple graphs on 2n+1 vertices with η = 10<sup>−10</sup>/n require maximum activity at least 100 · 2<sup>n−1</sup>. Splitting edges into parallel copies gives equal per-copy marginals with the same lower bound on the maximum activity sum of a parallel class.</p><p>For 1 ≤ μ ≤ D<sup>1/4</sup> X<sup>−4000000</sup>, the list chromatic index is at most D + ⌈16 D<sup>1/3</sup> μ<sup>2/3</sup> X<sup>2000000</sup>⌉. For μ ≤ X the factor μ<sup>2/3</sup> can be omitted. The argument constructs matchings in triple systems at the scale D/μ by recording the labels of inserted triples in a folded incidence tree and correcting degrees through a centered iteration.</p>"
+}
